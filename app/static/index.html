@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LinkPulse Studio — encurtador de links com analytics em tempo real, cache, filas e WebSockets.">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <title>LinkPulse Studio — Real-Time Link Analytics</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <div class="auth-overlay hidden" id="authOverlay">
+    <form class="auth-card" id="loginForm">
+      <div class="brand"><div class="brand-mark">LP</div><div><strong>LinkPulse</strong><small>Studio</small></div></div>
+      <h1>Bem-vindo.</h1><p>Entre no workspace para acompanhar links, campanhas e eventos em tempo real.</p>
+      <label>E-mail<input name="email" type="email" value="demo@linkpulse.local" autocomplete="username" required></label>
+      <label>Senha<input name="password" type="password" value="Demo123!" autocomplete="current-password" required></label>
+      <div class="auth-error" id="authError"></div>
+      <button class="primary" type="submit">Entrar no dashboard</button>
+      <div class="auth-hint"><strong>Conta demonstrativa:</strong><br>demo@linkpulse.local · Demo123!<br><small>As credenciais podem ser alteradas por variáveis de ambiente.</small></div>
+    </form>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">LP</div><div><strong>LinkPulse</strong><small>Studio</small></div></div>
+      <nav aria-label="Principal">
+        <button class="nav-item active" data-view="overview"><span>◫</span>Visão geral</button>
+        <button class="nav-item" data-view="links"><span>↗</span>Meus links <b id="linkCountBadge">0</b></button>
+        <button class="nav-item" data-view="campaigns"><span>◎</span>Campanhas</button>
+        <button class="nav-item" data-view="analytics"><span>⌁</span>Analytics</button>
+        <button class="nav-item" data-view="docs"><span>⌘</span>Arquitetura</button>
+        <button class="nav-item" data-view="settings"><span>⚙</span>Configurações</button>
+      </nav>
+      <div class="demo-card"><span id="sidebarMode">DEMO MODE</span><strong>Produto completo</strong><p id="modeDescription">Os dados ficam salvos apenas neste navegador.</p><button id="resetDemo">Restaurar dados</button></div>
+      <div class="profile"><div class="avatar" id="profileAvatar">LP</div><div><strong id="profileName">Portfolio Reviewer</strong><small id="profileWorkspace">LinkPulse Demo</small></div><button id="logoutButton" aria-label="Sair">↪</button></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">☰</button>
+        <div><p class="eyebrow">PAINEL DE CONTROLE</p><h1 id="pageTitle">Visão geral</h1><p id="pageSubtitle">Acompanhe seus links em tempo real.</p></div>
+        <div class="top-actions"><span class="connection-badge" id="connectionBadge"><i></i><span>Conectando</span></span><span class="mode-pill" id="modePill">LIVE</span><button class="icon-button" id="themeToggle" aria-label="Alternar tema">☼</button><button class="primary" id="openCreate">+ Criar link</button></div>
+      </header>
+
+      <section id="overviewView" class="view active-view">
+        <div class="notice"><span>●</span><p><strong id="noticeTitle">Arquitetura executável.</strong> <span id="noticeText">API, banco, cache, worker e WebSockets estão conectados.</span></p><button id="dismissNotice">×</button></div>
+        <section class="metrics" id="metrics"></section>
+        <section class="dashboard-grid">
+          <article class="panel chart-panel">
+            <div class="panel-head"><div><h2>Cliques</h2><p>Desempenho no período selecionado</p></div><select id="periodSelect" aria-label="Período"><option value="7">7 dias</option><option value="30" selected>30 dias</option><option value="90">90 dias</option></select></div>
+            <div class="chart-summary"><strong id="chartTotal">0</strong><span>cliques no período</span><em id="chartTrend">0%</em></div>
+            <div class="bar-chart" id="barChart" aria-label="Gráfico de cliques"></div>
+          </article>
+          <article class="panel realtime-panel">
+            <div class="panel-head"><div><h2>Tempo real</h2><p>Últimos eventos processados</p></div><span class="live-dot"></span></div>
+            <div class="live-number"><strong id="activeVisitors">0</strong><span>visitantes únicos</span></div>
+            <div class="activity-list" id="activityList"></div>
+            <button class="secondary full" id="simulateGlobal">Simular novo acesso</button>
+          </article>
+        </section>
+        <article class="panel links-panel">
+          <div class="panel-head"><div><h2>Links em destaque</h2><p>Links com maior desempenho</p></div><button class="text-button" data-go="links">Ver todos →</button></div>
+          <div class="link-table" id="featuredLinks"></div>
+        </article>
+      </section>
+
+      <section id="linksView" class="view">
+        <div class="toolbar"><div class="search"><span>⌕</span><input id="linkSearch" placeholder="Buscar por título, alias ou URL"></div><select id="statusFilter"><option value="all">Todos os status</option><option value="active">Ativos</option><option value="paused">Pausados</option><option value="archived">Arquivados</option></select><button class="primary" id="openCreateAlt">+ Novo link</button></div>
+        <article class="panel"><div class="link-table detailed" id="allLinks"></div></article>
+      </section>
+
+      <section id="campaignsView" class="view">
+        <article class="panel"><div class="panel-head"><div><h2>Campanhas</h2><p>Agrupe links, UTMs e resultados.</p></div><button class="primary" id="openCampaign">+ Nova campanha</button></div><div class="campaign-card-grid" id="campaignGrid"></div></article>
+      </section>
+
+      <section id="analyticsView" class="view">
+        <div class="analytics-grid">
+          <article class="panel"><div class="panel-head"><div><h2>Origem do tráfego</h2><p>Principais referenciadores</p></div></div><div class="dimension-list" id="referrerList"></div></article>
+          <article class="panel"><div class="panel-head"><div><h2>Dispositivos</h2><p>Distribuição por categoria</p></div></div><div class="dimension-list" id="deviceList"></div></article>
+          <article class="panel wide"><div class="panel-head"><div><h2>Localização</h2><p>Países com mais acessos</p></div><button class="secondary" id="exportCsv">Exportar CSV</button></div><div class="dimension-list" id="countryList"></div></article>
+          <article class="panel wide"><div class="panel-head"><div><h2>Navegadores</h2><p>Distribuição dos clientes</p></div></div><div class="dimension-list" id="browserList"></div></article>
+        </div>
+      </section>
+
+      <section id="docsView" class="view">
+        <div class="docs-grid"><article class="panel"><h2>Fluxo de um clique</h2><p>O endpoint resolve o slug no cache, valida regras, redireciona imediatamente e envia a telemetria ao worker.</p><pre class="code-card">Visitante → /r/{slug}
+           ↓
+      Redis cache
+           ↓
+  PostgreSQL / SQLite
+           ↓
+   fila assíncrona
+           ↓
+ worker → analytics → WebSocket</pre></article><article class="panel"><h2>Recursos técnicos</h2><ul><li>JWT com rotação de refresh token</li><li>Cache Redis com fallback em memória</li><li>Fila Redis com fallback persistente no banco</li><li>WebSockets autenticados</li><li>QR Code SVG e exportação CSV</li><li>OpenAPI em <a id="apiDocsLink" href="/docs" target="_blank">/docs</a></li><li>Docker, CI, CodeQL e testes E2E</li></ul></article></div>
+      </section>
+
+      <section id="settingsView" class="view"><article class="panel settings-card"><h2>Preferências</h2><p>No GitHub Pages, as preferências ficam no navegador. No modo real, os dados vêm da API.</p><label><span>Simulação automática de acessos<small>Adiciona um evento periodicamente no modo demonstração.</small></span><input type="checkbox" id="autoSimulation" checked></label><label><span>Notificações visuais<small>Exibe confirmações para ações importantes.</small></span><input type="checkbox" id="notifications" checked></label><label><span>URL base do workspace<small>Usada para montar os links no modo demonstração.</small></span><input id="baseUrl" value="lnkpulse.io"></label><button class="secondary" id="saveSettings">Salvar preferências</button></article></section>
+    </main>
+  </div>
+
+  <dialog id="createDialog"><form id="createForm" method="dialog"><div class="dialog-head"><div><span>NOVO LINK</span><h2>Crie um link inteligente</h2><p>Configure o destino e acompanhe cada acesso.</p></div><button type="button" id="closeCreate">×</button></div><label>URL de destino<input name="destination_url" type="url" placeholder="https://seusite.com/pagina" required></label><div class="form-grid"><label>Título<input name="title" placeholder="Ex.: Meu portfólio" maxlength="160" required></label><label>Alias personalizado<div class="alias-input"><span>/</span><input name="slug" placeholder="portfolio" pattern="[a-zA-Z0-9_-]{3,80}"></div></label></div><div class="form-grid"><label>Campanha<select name="campaign_id" id="campaignSelect"><option value="">Sem campanha</option></select></label><label>Expira em<input name="expires_at" type="datetime-local"></label></div><label>Tags<input name="tags" placeholder="portfolio, github, campanha"></label><div class="dialog-actions"><button type="button" class="secondary" id="cancelCreate">Cancelar</button><button class="primary" type="submit">Criar link</button></div></form></dialog>
+
+  <dialog id="campaignDialog"><form id="campaignForm" method="dialog"><div class="dialog-head"><div><span>NOVA CAMPANHA</span><h2>Organize os seus links</h2><p>Centralize a análise de uma iniciativa.</p></div><button type="button" id="closeCampaign">×</button></div><label>Nome<input name="name" placeholder="Ex.: Lançamento do portfólio" required maxlength="120"></label><label>Descrição<textarea name="description" rows="3" placeholder="Objetivo e contexto da campanha"></textarea></label><label>Cor<input name="color" type="color" value="#8b5cf6"></label><div class="dialog-actions"><button type="button" class="secondary" id="cancelCampaign">Cancelar</button><button class="primary" type="submit">Criar campanha</button></div></form></dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="./assets/config.js"></script>
+  <script type="module" src="./assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "project": "LinkPulse Studio",
+  "version": "1.0.0",
+  "status": "portfolio-final",
+  "release_date": "2026-07-25",
+  "profiles": ["github-pages-demo", "sqlite-lite", "postgres-redis-full"],
+  "entrypoints": {
+    "api": "uvicorn app.main:app --host 0.0.0.0 --port 8000",
+    "worker": "python -m app.worker",
+    "demo": "app/static/index.html"
+  },
+  "validated": [
+    "python syntax",
+    "javascript syntax",
+    "html parsing",
+    "repository structure",
+    "unit and integration tests",
+    "websocket integration test",
+    "sqlite migration",
+    "local HTTP smoke test"
+  ],
+  "external_ci_validates": [
+    "PostgreSQL migration and smoke test",
+    "Redis connectivity",
+    "Docker image build",
+    "CodeQL analysis",
+    "GitHub Pages deployment"
+  ]
+}

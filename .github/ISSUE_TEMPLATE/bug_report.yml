@@ -1,0 +1,32 @@
+name: Bug report
+description: Report a reproducible problem
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: "What happened?"
+      description: "Include the expected and actual behavior."
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: "Reproduction steps"
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: "Version"
+      placeholder: "v1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: "Runtime"
+      options:
+        - Docker Compose
+        - Local Python
+        - GitHub Pages demo
+        - Other
+    validations:
+      required: true

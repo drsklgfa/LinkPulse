@@ -1,0 +1,6 @@
+{
+  "version": "1",
+  "name": "LinkPulse Studio",
+  "type": "collection",
+  "ignore": ["node_modules", ".git"]
+}

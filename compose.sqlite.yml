@@ -1,0 +1,18 @@
+name: linkpulse-studio-lite
+services:
+  api:
+    build: .
+    environment:
+      APP_ENV: development
+      SECRET_KEY: local-lite-secret-change-before-production
+      DATABASE_URL: sqlite:////app/data/linkpulse.db
+      PUBLIC_BASE_URL: http://localhost:8000
+      PROCESS_JOBS_INLINE: "true"
+      DEMO_SEED_ENABLED: "true"
+    ports:
+      - "8000:8000"
+    volumes:
+      - sqlite_data:/app/data
+    restart: unless-stopped
+volumes:
+  sqlite_data:
