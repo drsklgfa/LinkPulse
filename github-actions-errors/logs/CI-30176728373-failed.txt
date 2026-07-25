@@ -1,0 +1,639 @@
+﻿quality	Lint	´╗┐2026-07-25T22:00:49.7167755Z ##[group]Run ruff check app tests scripts
+quality	Lint	2026-07-25T22:00:49.7168109Z ^[[36;1mruff check app tests scripts^[[0m
+quality	Lint	2026-07-25T22:00:49.7213919Z shell: /usr/bin/bash -e {0}
+quality	Lint	2026-07-25T22:00:49.7214398Z env:
+quality	Lint	2026-07-25T22:00:49.7214677Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.14/x64
+quality	Lint	2026-07-25T22:00:49.7215147Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.14/x64/lib/pkgconfig
+quality	Lint	2026-07-25T22:00:49.7215613Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.14/x64
+quality	Lint	2026-07-25T22:00:49.7216020Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.14/x64
+quality	Lint	2026-07-25T22:00:49.7216425Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.14/x64
+quality	Lint	2026-07-25T22:00:49.7216831Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.14/x64/lib
+quality	Lint	2026-07-25T22:00:49.7217169Z ##[endgroup]
+quality	Lint	2026-07-25T22:00:49.7429590Z I001 [*] Import block is un-sorted or un-formatted
+quality	Lint	2026-07-25T22:00:49.7430538Z   --> app/api/analytics.py:1:1
+quality	Lint	2026-07-25T22:00:49.7431205Z    |
+quality	Lint	2026-07-25T22:00:49.7431778Z  1 | / from __future__ import annotations
+quality	Lint	2026-07-25T22:00:49.7432332Z  2 | |
+quality	Lint	2026-07-25T22:00:49.7432639Z  3 | | import csv
+quality	Lint	2026-07-25T22:00:49.7433010Z  4 | | from io import StringIO
+quality	Lint	2026-07-25T22:00:49.7433403Z  5 | |
+quality	Lint	2026-07-25T22:00:49.7433831Z  6 | | from fastapi import APIRouter, Depends, Query, Response
+quality	Lint	2026-07-25T22:00:49.7434708Z  7 | | from sqlalchemy import select
+quality	Lint	2026-07-25T22:00:49.7435193Z  8 | | from sqlalchemy.orm import Session
+quality	Lint	2026-07-25T22:00:49.7435639Z  9 | |
+quality	Lint	2026-07-25T22:00:49.7435967Z 10 | | from app.database import get_db
+quality	Lint	2026-07-25T22:00:49.7436545Z 11 | | from app.dependencies import RequestContext, get_context
+quality	Lint	2026-07-25T22:00:49.7437202Z 12 | | from app.models import ClickEvent, ShortLink
+quality	Lint	2026-07-25T22:00:49.7437897Z 13 | | from app.schemas import DashboardSummary, LinkAnalytics, RecentEvent
+quality	Lint	2026-07-25T22:00:49.7438729Z 14 | | from app.services.analytics_service import build_link_analytics, build_summary
+quality	Lint	2026-07-25T22:00:49.7439209Z 15 | | from app.services.link_service import get_owned_link
+quality	Lint	2026-07-25T22:00:49.7439573Z    | |____________________________________________________^
+quality	Lint	2026-07-25T22:00:49.7439843Z    |
+quality	Lint	2026-07-25T22:00:49.7440030Z help: Organize imports
+quality	Lint	2026-07-25T22:00:49.7440162Z 
+quality	Lint	2026-07-25T22:00:49.7440289Z I001 [*] Import block is un-sorted or un-formatted
+quality	Lint	2026-07-25T22:00:49.7440595Z   --> app/api/auth.py:1:1
+quality	Lint	2026-07-25T22:00:49.7440805Z    |
+quality	Lint	2026-07-25T22:00:49.7440997Z  1 | / from __future__ import annotations
+quality	Lint	2026-07-25T22:00:49.7441254Z  2 | |
+quality	Lint	2026-07-25T22:00:49.7441501Z  3 | | from fastapi import APIRouter, Depends, Response, status
+quality	Lint	2026-07-25T22:00:49.7441836Z  4 | | from sqlalchemy import select
+quality	Lint	2026-07-25T22:00:49.7442114Z  5 | | from sqlalchemy.orm import Session
+quality	Lint	2026-07-25T22:00:49.7442369Z  6 | |
+quality	Lint	2026-07-25T22:00:49.7442561Z  7 | | from app.database import get_db
+quality	Lint	2026-07-25T22:00:49.7442869Z  8 | | from app.dependencies import get_current_user
+quality	Lint	2026-07-25T22:00:49.7443219Z  9 | | from app.models import Membership, User, Workspace
+quality	Lint	2026-07-25T22:00:49.7443867Z 10 | | from app.schemas import LoginRequest, MeResponse, RefreshRequest, RegisterRequest, TokenResponse, UserResponse, WorkspaceResponse
+quality	Lint	2026-07-25T22:00:49.7445169Z 11 | | from app.services.auth_service import authenticate, refresh_tokens, register_user, revoke_refresh_token
+quality	Lint	2026-07-25T22:00:49.7445815Z    | |_______________________________________________________________________________________________________^
+quality	Lint	2026-07-25T22:00:49.7446194Z    |
+quality	Lint	2026-07-25T22:00:49.7446375Z help: Organize imports
+quality	Lint	2026-07-25T22:00:49.7446516Z 
+quality	Lint	2026-07-25T22:00:49.7446638Z I001 [*] Import block is un-sorted or un-formatted
+quality	Lint	2026-07-25T22:00:49.7446952Z   --> app/api/campaigns.py:1:1
+quality	Lint	2026-07-25T22:00:49.7447182Z    |
+quality	Lint	2026-07-25T22:00:49.7447373Z  1 | / from __future__ import annotations
+quality	Lint	2026-07-25T22:00:49.7447627Z  2 | |
+quality	Lint	2026-07-25T22:00:49.7447926Z  3 | | from fastapi import APIRouter, Depends, HTTPException, Response, status
+quality	Lint	2026-07-25T22:00:49.7448335Z  4 | | from sqlalchemy import func, select
+quality	Lint	2026-07-25T22:00:49.7448632Z  5 | | from sqlalchemy.exc import IntegrityError
+quality	Lint	2026-07-25T22:00:49.7449198Z  6 | | from sqlalchemy.orm import Session
+quality	Lint	2026-07-25T22:00:49.7449584Z  7 | |
+quality	Lint	2026-07-25T22:00:49.7449780Z  8 | | from app.database import get_db
+quality	Lint	2026-07-25T22:00:49.7450107Z  9 | | from app.dependencies import RequestContext, get_context
+quality	Lint	2026-07-25T22:00:49.7450500Z 10 | | from app.models import AuditLog, Campaign, ShortLink
+quality	Lint	2026-07-25T22:00:49.7450952Z 11 | | from app.schemas import CampaignCreate, CampaignResponse, CampaignUpdate
+quality	Lint	2026-07-25T22:00:49.7451412Z    | |________________________________________________________________________^
+quality	Lint	2026-07-25T22:00:49.7451750Z    |
+quality	Lint	2026-07-25T22:00:49.7451978Z help: Organize imports
+quality	Lint	2026-07-25T22:00:49.7452108Z 
+quality	Lint	2026-07-25T22:00:49.7452230Z I001 [*] Import block is un-sorted or un-formatted
+quality	Lint	2026-07-25T22:00:49.7452529Z   --> app/api/links.py:1:1
+quality	Lint	2026-07-25T22:00:49.7452742Z    |
+quality	Lint	2026-07-25T22:00:49.7452928Z  1 | / from __future__ import annotations
+quality	Lint	2026-07-25T22:00:49.7453177Z  2 | |
+quality	Lint	2026-07-25T22:00:49.7453353Z  3 | | from io import BytesIO
+quality	Lint	2026-07-25T22:00:49.7453579Z  4 | |
+quality	Lint	2026-07-25T22:00:49.7453747Z  5 | | import qrcode
+quality	Lint	2026-07-25T22:00:49.7453962Z  6 | | import qrcode.image.svg
+quality	Lint	2026-07-25T22:00:49.7459728Z  7 | | from fastapi import APIRouter, Depends, Query, Response, status
+quality	Lint	2026-07-25T22:00:49.7460395Z  8 | | from sqlalchemy.orm import Session
+quality	Lint	2026-07-25T22:00:49.7460843Z  9 | |
+quality	Lint	2026-07-25T22:00:49.7461176Z 10 | | from app.database import get_db
+quality	Lint	2026-07-25T22:00:49.7461817Z 11 | | from app.dependencies import RequestContext, get_context
+quality	Lint	2026-07-25T22:00:49.7462782Z 12 | | from app.schemas import LinkCreate, LinkResponse, LinkUpdate, PaginatedLinks
+quality	Lint	2026-07-25T22:00:49.7463549Z 13 | | from app.models import utcnow
+quality	Lint	2026-07-25T22:00:49.7463996Z 14 | | from app.security import stable_hash
+quality	Lint	2026-07-25T22:00:49.7464843Z 15 | | from app.services.click_service import process_click_inline
+quality	Lint	2026-07-25T22:00:49.7465956Z 16 | | from app.services.link_service import create_link, delete_link, get_owned_link, list_links, serialize_link, update_link
+quality	Lint	2026-07-25T22:00:49.7466899Z    | |_______________________________________________________________________________________________________________________^
+quality	Lint	2026-07-25T22:00:49.7467337Z    |
+quality	Lint	2026-07-25T22:00:49.7467523Z help: Organize imports
+quality	Lint	2026-07-25T22:00:49.7467659Z 
+quality	Lint	2026-07-25T22:00:49.7467789Z I001 [*] Import block is un-sorted or un-formatted
+quality	Lint	2026-07-25T22:00:49.7468108Z   --> app/api/redirects.py:1:1
+quality	Lint	2026-07-25T22:00:49.7489540Z    |
+quality	Lint	2026-07-25T22:00:49.7489835Z  1 | / from __future__ import annotations
+quality	Lint	2026-07-25T22:00:49.7490130Z  2 | |
+quality	Lint	2026-07-25T22:00:49.7490318Z  3 | | import time
+quality	Lint	2026-07-25T22:00:49.7490567Z  4 | | from datetime import datetime, timezone
+quality	Lint	2026-07-25T22:00:49.7490894Z  5 | | from urllib.parse import parse_qs
+quality	Lint	2026-07-25T22:00:49.7491160Z  6 | |
+quality	Lint	2026-07-25T22:00:49.7491616Z  7 | | from fastapi import APIRouter, Depends, HTTPException, Request, Response, WebSocket, WebSocketDisconnect, status
+quality	Lint	2026-07-25T22:00:49.7492252Z  8 | | from fastapi.responses import HTMLResponse, RedirectResponse
+quality	Lint	2026-07-25T22:00:49.7492651Z  9 | | from sqlalchemy import select
+quality	Lint	2026-07-25T22:00:49.7492931Z 10 | | from sqlalchemy.orm import Session
+quality	Lint	2026-07-25T22:00:49.7493192Z 11 | |
+quality	Lint	2026-07-25T22:00:49.7493389Z 12 | | from app.config import get_settings
+quality	Lint	2026-07-25T22:00:49.7493707Z 13 | | from app.database import SessionLocal, get_db
+quality	Lint	2026-07-25T22:00:49.7494367Z 14 | | from app.domain import link_state, parse_user_agent, safe_referrer
+quality	Lint	2026-07-25T22:00:49.7494852Z 15 | | from app.models import Membership, ShortLink, User, utcnow
+quality	Lint	2026-07-25T22:00:49.7495205Z 16 | | from app.realtime import manager
+quality	Lint	2026-07-25T22:00:49.7495701Z 17 | | from app.security import decode_token, make_unlock_token, stable_hash, verify_password, verify_unlock_token
+quality	Lint	2026-07-25T22:00:49.7496330Z 18 | | from app.services.click_service import enqueue_click, process_click_inline
+quality	Lint	2026-07-25T22:00:49.7496771Z 19 | | from app.services.link_service import resolve_link
+quality	Lint	2026-07-25T22:00:49.7497107Z    | |__________________________________________________^
+quality	Lint	2026-07-25T22:00:49.7497606Z    |
+quality	Lint	2026-07-25T22:00:49.7497787Z help: Organize imports
+quality	Lint	2026-07-25T22:00:49.7498039Z 
+quality	Lint	2026-07-25T22:00:49.7498190Z F401 [*] `app.domain.link_state` imported but unused
+quality	Lint	2026-07-25T22:00:49.7498534Z   --> app/api/redirects.py:14:24
+quality	Lint	2026-07-25T22:00:49.7498773Z    |
+quality	Lint	2026-07-25T22:00:49.7498991Z 12 | from app.config import get_settings
+quality	Lint	2026-07-25T22:00:49.7499324Z 13 | from app.database import SessionLocal, get_db
+quality	Lint	2026-07-25T22:00:49.7499734Z 14 | from app.domain import link_state, parse_user_agent, safe_referrer
+quality	Lint	2026-07-25T22:00:49.7500091Z    |                        ^^^^^^^^^^
+quality	Lint	2026-07-25T22:00:49.7500417Z 15 | from app.models import Membership, ShortLink, User, utcnow
+quality	Lint	2026-07-25T22:00:49.7500770Z 16 | from app.realtime import manager
+quality	Lint	2026-07-25T22:00:49.7501019Z    |
+quality	Lint	2026-07-25T22:00:49.7501242Z help: Remove unused import: `app.domain.link_state`
+quality	Lint	2026-07-25T22:00:49.7501457Z 
+quality	Lint	2026-07-25T22:00:49.7501562Z UP017 [*] Use `datetime.UTC` alias
+quality	Lint	2026-07-25T22:00:49.7501833Z   --> app/api/redirects.py:74:26
+quality	Lint	2026-07-25T22:00:49.7502063Z    |
+quality	Lint	2026-07-25T22:00:49.7502242Z 72 |     ip = _client_ip(request)
+quality	Lint	2026-07-25T22:00:49.7502513Z 73 |     country, region, city = _geo(request)
+quality	Lint	2026-07-25T22:00:49.7502855Z 74 |     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+quality	Lint	2026-07-25T22:00:49.7503185Z    |                          ^^^^^^^^^^^^
+quality	Lint	2026-07-25T22:00:49.7503440Z 75 |     payload = {
+quality	Lint	2026-07-25T22:00:49.7503658Z 76 |         "link_id": resolved["id"],
+quality	Lint	2026-07-25T22:00:49.7503905Z    |
+quality	Lint	2026-07-25T22:00:49.7504351Z help: Convert to `datetime.UTC` alias
+quality	Lint	2026-07-25T22:00:49.7504553Z 
+quality	Lint	2026-07-25T22:00:49.7504794Z SIM105 Use `contextlib.suppress(Exception)` instead of `try`-`except`-`pass`
+quality	Lint	2026-07-25T22:00:49.7505207Z    --> app/api/redirects.py:138:9
+quality	Lint	2026-07-25T22:00:49.7505445Z     |
+quality	Lint	2026-07-25T22:00:49.7505689Z 136 |               await manager.disconnect(workspace_id, websocket)
+quality	Lint	2026-07-25T22:00:49.7506023Z 137 |       except Exception:
+quality	Lint	2026-07-25T22:00:49.7506246Z 138 | /         try:
+quality	Lint	2026-07-25T22:00:49.7506481Z 139 | |             await websocket.close(code=4401)
+quality	Lint	2026-07-25T22:00:49.7506779Z 140 | |         except Exception:
+quality	Lint	2026-07-25T22:00:49.7507010Z 141 | |             pass
+quality	Lint	2026-07-25T22:00:49.7507222Z     | |________________^
+quality	Lint	2026-07-25T22:00:49.7507499Z     |
+quality	Lint	2026-07-25T22:00:49.7507818Z help: Replace `try`-`except`-`pass` with `with contextlib.suppress(Exception): ...`
+quality	Lint	2026-07-25T22:00:49.7508145Z 
+quality	Lint	2026-07-25T22:00:49.7508263Z I001 [*] Import block is un-sorted or un-formatted
+quality	Lint	2026-07-25T22:00:49.7508565Z   --> app/api/system.py:1:1
+quality	Lint	2026-07-25T22:00:49.7508782Z    |
+quality	Lint	2026-07-25T22:00:49.7508972Z  1 | / from __future__ import annotations
+quality	Lint	2026-07-25T22:00:49.7509225Z  2 | |
+quality	Lint	2026-07-25T22:00:49.7509432Z  3 | | from datetime import datetime, timezone
+quality	Lint	2026-07-25T22:00:49.7509702Z  4 | |
+quality	Lint	2026-07-25T22:00:49.7509903Z  5 | | from fastapi import APIRouter, Depends
+quality	Lint	2026-07-25T22:00:49.7510203Z  6 | | from sqlalchemy import func, select, text
+quality	Lint	2026-07-25T22:00:49.7510502Z  7 | | from sqlalchemy.orm import Session
+quality	Lint	2026-07-25T22:00:49.7510756Z  8 | |
+quality	Lint	2026-07-25T22:00:49.7510942Z  9 | | from app.cache import get_cache
+quality	Lint	2026-07-25T22:00:49.7511215Z 10 | | from app.config import get_settings
+quality	Lint	2026-07-25T22:00:49.7511490Z 11 | | from app.database import get_db
+quality	Lint	2026-07-25T22:00:49.7511777Z 12 | | from app.dependencies import require_admin
+quality	Lint	2026-07-25T22:00:49.7512133Z 13 | | from app.models import ClickEvent, Job, ShortLink, User
+quality	Lint	2026-07-25T22:00:49.7512473Z 14 | | from app.queueing import get_queue
+quality	Lint	2026-07-25T22:00:49.7512753Z 15 | | from app.schemas import SystemStatus
+quality	Lint	2026-07-25T22:00:49.7513023Z    | |____________________________________^
+quality	Lint	2026-07-25T22:00:49.7513266Z    |
+quality	Lint	2026-07-25T22:00:49.7513448Z help: Organize imports
+quality	Lint	2026-07-25T22:00:49.7513584Z 
+quality	Lint	2026-07-25T22:00:49.7513675Z UP017 [*] Use `datetime.UTC` alias
+quality	Lint	2026-07-25T22:00:49.7513930Z   --> app/api/system.py:38:32
+quality	Lint	2026-07-25T22:00:49.7514378Z    |
+quality	Lint	2026-07-25T22:00:49.7514645Z 36 |         cache=f"{cache.name}:{'up' if cache.ping() else 'down'}",
+quality	Lint	2026-07-25T22:00:49.7515201Z 37 |         queue=f"{queue.name}:{'up' if queue.ping() else 'down'}",
+quality	Lint	2026-07-25T22:00:49.7515670Z 38 |         timestamp=datetime.now(timezone.utc),
+quality	Lint	2026-07-25T22:00:49.7515967Z    |                                ^^^^^^^^^^^^
+quality	Lint	2026-07-25T22:00:49.7516223Z 39 |     )
+quality	Lint	2026-07-25T22:00:49.7516393Z    |
+quality	Lint	2026-07-25T22:00:49.7516583Z help: Convert to `datetime.UTC` alias
+quality	Lint	2026-07-25T22:00:49.7516761Z 
+quality	Lint	2026-07-25T22:00:49.7516877Z I001 [*] Import block is un-sorted or un-formatted
+quality	Lint	2026-07-25T22:00:49.7517161Z  --> app/config.py:1:1
+quality	Lint	2026-07-25T22:00:49.7517364Z   |
+quality	Lint	2026-07-25T22:00:49.7517557Z 1 | / from __future__ import annotations
+quality	Lint	2026-07-25T22:00:49.7517804Z 2 | |
+quality	Lint	2026-07-25T22:00:49.7517975Z 3 | | import os
+quality	Lint	2026-07-25T22:00:49.7518183Z 4 | | from dataclasses import dataclass
+quality	Lint	2026-07-25T22:00:49.7518449Z 5 | | from functools import lru_cache
+quality	Lint	2026-07-25T22:00:49.7518711Z 6 | | from pathlib import Path
+quality	Lint	2026-07-25T22:00:49.7518942Z   | |________________________^
+quality	Lint	2026-07-25T22:00:49.7519157Z   |
+quality	Lint	2026-07-25T22:00:49.7519460Z help: Organize imports
+quality	Lint	2026-07-25T22:00:49.7519597Z 
+quality	Lint	2026-07-25T22:00:49.7519716Z I001 [*] Import block is un-sorted or un-formatted
+quality	Lint	2026-07-25T22:00:49.7520009Z   --> app/dependencies.py:1:1
+quality	Lint	2026-07-25T22:00:49.7520251Z    |
+quality	Lint	2026-07-25T22:00:49.7520439Z  1 | / from __future__ import annotations
+quality	Lint	2026-07-25T22:00:49.7520684Z  2 | |
+quality	Lint	2026-07-25T22:00:49.7520876Z  3 | | from dataclasses import dataclass
+quality	Lint	2026-07-25T22:00:49.7521124Z  4 | |
+quality	Lint	2026-07-25T22:00:49.7521294Z  5 | | import jwt
+quality	Lint	2026-07-25T22:00:49.7521565Z  6 | | from fastapi import Depends, Header, HTTPException, status
+quality	Lint	2026-07-25T22:00:49.7522027Z  7 | | from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+quality	Lint	2026-07-25T22:00:49.7522423Z  8 | | from sqlalchemy import select
+quality	Lint	2026-07-25T22:00:49.7522688Z  9 | | from sqlalchemy.orm import Session
+quality	Lint	2026-07-25T22:00:49.7522937Z 10 | |
+quality	Lint	2026-07-25T22:00:49.7523127Z 11 | | from app.database import get_db
+quality	Lint	2026-07-25T22:00:49.7523431Z 12 | | from app.models import Membership, User, Workspace
+quality	Lint	2026-07-25T22:00:49.7523768Z 13 | | from app.security import decode_token
+quality	Lint	2026-07-25T22:00:49.7524312Z    | |_____________________________________^
+quality	Lint	2026-07-25T22:00:49.7524717Z    |
+quality	Lint	2026-07-25T22:00:49.7525041Z help: Organize imports
+quality	Lint	2026-07-25T22:00:49.7525254Z 
+quality	Lint	2026-07-25T22:00:49.7525451Z I001 [*] Import block is un-sorted or un-formatted
+quality	Lint	2026-07-25T22:00:49.7525908Z   --> app/domain.py:1:1
+quality	Lint	2026-07-25T22:00:49.7526295Z    |
+quality	Lint	2026-07-25T22:00:49.7526670Z  1 | / from __future__ import annotations
+quality	Lint	2026-07-25T22:00:49.7527052Z  2 | |
+quality	Lint	2026-07-25T22:00:49.7527334Z  3 | | import ipaddress
+quality	Lint	2026-07-25T22:00:49.7527661Z  4 | | import re
+quality	Lint	2026-07-25T22:00:49.7527994Z  5 | | import secrets
+quality	Lint	2026-07-25T22:00:49.7528353Z  6 | | import string
+quality	Lint	2026-07-25T22:00:49.7528744Z  7 | | from datetime import datetime
+quality	Lint	2026-07-25T22:00:49.7529368Z  8 | | from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
+quality	Lint	2026-07-25T22:00:49.7529923Z  9 | |
+quality	Lint	2026-07-25T22:00:49.7530238Z 10 | | from app.config import get_settings
+quality	Lint	2026-07-25T22:00:49.7530695Z    | |___________________________________^
+quality	Lint	2026-07-25T22:00:49.7531112Z    |
+quality	Lint	2026-07-25T22:00:49.7531425Z help: Organize imports
+quality	Lint	2026-07-25T22:00:49.7531598Z 
+quality	Lint	2026-07-25T22:00:49.7531728Z I001 [*] Import block is un-sorted or un-formatted
+quality	Lint	2026-07-25T22:00:49.7532035Z   --> app/main.py:1:1
+quality	Lint	2026-07-25T22:00:49.7532236Z    |
+quality	Lint	2026-07-25T22:00:49.7532429Z  1 | / from __future__ import annotations
+quality	Lint	2026-07-25T22:00:49.7532681Z  2 | |
+quality	Lint	2026-07-25T22:00:49.7532861Z  3 | | import asyncio
+quality	Lint	2026-07-25T22:00:49.7533078Z  4 | | import logging
+quality	Lint	2026-07-25T22:00:49.7533275Z  5 | | import time
+quality	Lint	2026-07-25T22:00:49.7533507Z  6 | | from contextlib import asynccontextmanager
+quality	Lint	2026-07-25T22:00:49.7533808Z  7 | | from pathlib import Path
+quality	Lint	2026-07-25T22:00:49.7534035Z  8 | |
+quality	Lint	2026-07-25T22:00:49.7534567Z  9 | | from fastapi import FastAPI, HTTPException, Request
+quality	Lint	2026-07-25T22:00:49.7534944Z 10 | | from fastapi.middleware.cors import CORSMiddleware
+quality	Lint	2026-07-25T22:00:49.7535543Z 11 | | from fastapi.responses import FileResponse, JSONResponse
+quality	Lint	2026-07-25T22:00:49.7535918Z 12 | | from fastapi.staticfiles import StaticFiles
+quality	Lint	2026-07-25T22:00:49.7536337Z 13 | | from sqlalchemy import text
+quality	Lint	2026-07-25T22:00:49.7536575Z 14 | |
+quality	Lint	2026-07-25T22:00:49.7536871Z 15 | | from app.api import analytics, auth, campaigns, links, redirects, system
+quality	Lint	2026-07-25T22:00:49.7537293Z 16 | | from app.config import BASE_DIR, get_settings
+quality	Lint	2026-07-25T22:00:49.7537649Z 17 | | from app.database import Base, SessionLocal, engine
+quality	Lint	2026-07-25T22:00:49.7538004Z 18 | | from app.realtime import redis_realtime_listener
+quality	Lint	2026-07-25T22:00:49.7538313Z 19 | | from app.seed import ensure_seed
+quality	Lint	2026-07-25T22:00:49.7538579Z    | |________________________________^
+quality	Lint	2026-07-25T22:00:49.7538813Z    |
+quality	Lint	2026-07-25T22:00:49.7539002Z help: Organize imports
+quality	Lint	2026-07-25T22:00:49.7539143Z 
+quality	Lint	2026-07-25T22:00:49.7539262Z F401 [*] `app.config.BASE_DIR` imported but unused
+quality	Lint	2026-07-25T22:00:49.7539564Z   --> app/main.py:16:24
+quality	Lint	2026-07-25T22:00:49.7539780Z    |
+quality	Lint	2026-07-25T22:00:49.7540075Z 15 | from app.api import analytics, auth, campaigns, links, redirects, system
+quality	Lint	2026-07-25T22:00:49.7540498Z 16 | from app.config import BASE_DIR, get_settings
+quality	Lint	2026-07-25T22:00:49.7540782Z    |                        ^^^^^^^^
+quality	Lint	2026-07-25T22:00:49.7541081Z 17 | from app.database import Base, SessionLocal, engine
+quality	Lint	2026-07-25T22:00:49.7541428Z 18 | from app.realtime import redis_realtime_listener
+quality	Lint	2026-07-25T22:00:49.7541732Z    |
+quality	Lint	2026-07-25T22:00:49.7541946Z help: Remove unused import: `app.config.BASE_DIR`
+quality	Lint	2026-07-25T22:00:49.7542166Z 
+quality	Lint	2026-07-25T22:00:49.7542431Z SIM105 Use `contextlib.suppress(asyncio.CancelledError)` instead of `try`-`except`-`pass`
+quality	Lint	2026-07-25T22:00:49.7542878Z   --> app/main.py:41:9
+quality	Lint	2026-07-25T22:00:49.7543079Z    |
+quality	Lint	2026-07-25T22:00:49.7543261Z 39 |           stop_event.set()
+quality	Lint	2026-07-25T22:00:49.7543515Z 40 |           listener_task.cancel()
+quality	Lint	2026-07-25T22:00:49.7543761Z 41 | /         try:
+quality	Lint	2026-07-25T22:00:49.7543969Z 42 | |             await listener_task
+quality	Lint	2026-07-25T22:00:49.7544533Z 43 | |         except asyncio.CancelledError:
+quality	Lint	2026-07-25T22:00:49.7544832Z 44 | |             pass
+quality	Lint	2026-07-25T22:00:49.7545047Z    | |________________^
+quality	Lint	2026-07-25T22:00:49.7545241Z    |
+quality	Lint	2026-07-25T22:00:49.7545604Z help: Replace `try`-`except`-`pass` with `with contextlib.suppress(asyncio.CancelledError): ...`
+quality	Lint	2026-07-25T22:00:49.7545971Z 
+quality	Lint	2026-07-25T22:00:49.7546094Z I001 [*] Import block is un-sorted or un-formatted
+quality	Lint	2026-07-25T22:00:49.7546392Z   --> app/models.py:1:1
+quality	Lint	2026-07-25T22:00:49.7546598Z    |
+quality	Lint	2026-07-25T22:00:49.7546790Z  1 | / from __future__ import annotations
+quality	Lint	2026-07-25T22:00:49.7547048Z  2 | |
+quality	Lint	2026-07-25T22:00:49.7547224Z  3 | | import uuid
+quality	Lint	2026-07-25T22:00:49.7547451Z  4 | | from datetime import datetime, timezone
+quality	Lint	2026-07-25T22:00:49.7547742Z  5 | | from typing import Any
+quality	Lint	2026-07-25T22:00:49.7547969Z  6 | |
+quality	Lint	2026-07-25T22:00:49.7548420Z  7 | | from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Index, Integer, JSON, String, Text, UniqueConstraint
+quality	Lint	2026-07-25T22:00:49.7549047Z  8 | | from sqlalchemy.orm import Mapped, mapped_column, relationship
+quality	Lint	2026-07-25T22:00:49.7549396Z  9 | |
+quality	Lint	2026-07-25T22:00:49.7549588Z 10 | | from app.database import Base
+quality	Lint	2026-07-25T22:00:49.7549846Z    | |_____________________________^
+quality	Lint	2026-07-25T22:00:49.7550076Z    |
+quality	Lint	2026-07-25T22:00:49.7550256Z help: Organize imports
+quality	Lint	2026-07-25T22:00:49.7550389Z 
+quality	Lint	2026-07-25T22:00:49.7550488Z UP017 [*] Use `datetime.UTC` alias
+quality	Lint	2026-07-25T22:00:49.7550750Z   --> app/models.py:14:25
+quality	Lint	2026-07-25T22:00:49.7550966Z    |
+quality	Lint	2026-07-25T22:00:49.7551166Z 13 | def utcnow() -> datetime:
+quality	Lint	2026-07-25T22:00:49.7551475Z 14 |     return datetime.now(timezone.utc).replace(tzinfo=None)
+quality	Lint	2026-07-25T22:00:49.7551892Z    |                         ^^^^^^^^^^^^
+quality	Lint	2026-07-25T22:00:49.7552275Z    |
+quality	Lint	2026-07-25T22:00:49.7552540Z help: Convert to `datetime.UTC` alias
+quality	Lint	2026-07-25T22:00:49.7552718Z 
+quality	Lint	2026-07-25T22:00:49.7552844Z I001 [*] Import block is un-sorted or un-formatted
+quality	Lint	2026-07-25T22:00:49.7553151Z   --> app/queueing.py:1:1
+quality	Lint	2026-07-25T22:00:49.7553520Z    |
+quality	Lint	2026-07-25T22:00:49.7553717Z  1 | / from __future__ import annotations
+quality	Lint	2026-07-25T22:00:49.7554280Z  2 | |
+quality	Lint	2026-07-25T22:00:49.7554596Z  3 | | import json
+quality	Lint	2026-07-25T22:00:49.7554891Z  4 | | from datetime import datetime, timedelta
+quality	Lint	2026-07-25T22:00:49.7555197Z  5 | | from typing import Any, Protocol
+quality	Lint	2026-07-25T22:00:49.7555448Z  6 | |
+quality	Lint	2026-07-25T22:00:49.7555637Z  7 | | from sqlalchemy import select
+quality	Lint	2026-07-25T22:00:49.7555905Z  8 | | from sqlalchemy.orm import Session
+quality	Lint	2026-07-25T22:00:49.7556157Z  9 | |
+quality	Lint	2026-07-25T22:00:49.7556355Z 10 | | from app.config import get_settings
+quality	Lint	2026-07-25T22:00:49.7556638Z 11 | | from app.models import Job, utcnow
+quality	Lint	2026-07-25T22:00:49.7556907Z    | |__________________________________^
+quality	Lint	2026-07-25T22:00:49.7557144Z    |
+quality	Lint	2026-07-25T22:00:49.7557323Z help: Organize imports
+quality	Lint	2026-07-25T22:00:49.7557455Z 
+quality	Lint	2026-07-25T22:00:49.7557574Z F401 [*] `datetime.datetime` imported but unused
+quality	Lint	2026-07-25T22:00:49.7557874Z  --> app/queueing.py:4:22
+quality	Lint	2026-07-25T22:00:49.7558098Z   |
+quality	Lint	2026-07-25T22:00:49.7558270Z 3 | import json
+quality	Lint	2026-07-25T22:00:49.7558494Z 4 | from datetime import datetime, timedelta
+quality	Lint	2026-07-25T22:00:49.7558776Z   |                      ^^^^^^^^
+quality	Lint	2026-07-25T22:00:49.7559023Z 5 | from typing import Any, Protocol
+quality	Lint	2026-07-25T22:00:49.7559264Z   |
+quality	Lint	2026-07-25T22:00:49.7559477Z help: Remove unused import: `datetime.datetime`
+quality	Lint	2026-07-25T22:00:49.7559688Z 
+quality	Lint	2026-07-25T22:00:49.7559813Z I001 [*] Import block is un-sorted or un-formatted
+quality	Lint	2026-07-25T22:00:49.7560113Z   --> app/security.py:1:1
+quality	Lint	2026-07-25T22:00:49.7560324Z    |
+quality	Lint	2026-07-25T22:00:49.7560512Z  1 | / from __future__ import annotations
+quality	Lint	2026-07-25T22:00:49.7560762Z  2 | |
+quality	Lint	2026-07-25T22:00:49.7560943Z  3 | | import base64
+quality	Lint	2026-07-25T22:00:49.7561147Z  4 | | import hashlib
+quality	Lint	2026-07-25T22:00:49.7561349Z  5 | | import hmac
+quality	Lint	2026-07-25T22:00:49.7561540Z  6 | | import secrets
+quality	Lint	2026-07-25T22:00:49.7561792Z  7 | | from datetime import datetime, timedelta, timezone
+quality	Lint	2026-07-25T22:00:49.7562106Z  8 | | from typing import Any
+quality	Lint	2026-07-25T22:00:49.7562335Z  9 | |
+quality	Lint	2026-07-25T22:00:49.7562507Z 10 | | import jwt
+quality	Lint	2026-07-25T22:00:49.7562693Z 11 | |
+quality	Lint	2026-07-25T22:00:49.7562899Z 12 | | from app.config import get_settings
+quality	Lint	2026-07-25T22:00:49.7563172Z    | |___________________________________^
+quality	Lint	2026-07-25T22:00:49.7563406Z    |
+quality	Lint	2026-07-25T22:00:49.7563586Z help: Organize imports
+quality	Lint	2026-07-25T22:00:49.7563714Z 
+quality	Lint	2026-07-25T22:00:49.7563810Z UP017 [*] Use `datetime.UTC` alias
+quality	Lint	2026-07-25T22:00:49.7564066Z   --> app/security.py:41:24
+quality	Lint	2026-07-25T22:00:49.7564684Z    |
+quality	Lint	2026-07-25T22:00:49.7565430Z 39 | def _create_token(subject: str, token_type: str, expires_delta: timedelta, extra: dict[str, Any] | None = None) -> tuple[str, str, datÔÇª
+quality	Lint	2026-07-25T22:00:49.7566028Z 40 |     settings = get_settings()
+quality	Lint	2026-07-25T22:00:49.7566297Z 41 |     now = datetime.now(timezone.utc)
+quality	Lint	2026-07-25T22:00:49.7566565Z    |                        ^^^^^^^^^^^^
+quality	Lint	2026-07-25T22:00:49.7566822Z 42 |     expires_at = now + expires_delta
+quality	Lint	2026-07-25T22:00:49.7567090Z 43 |     jti = secrets.token_hex(16)
+quality	Lint	2026-07-25T22:00:49.7567338Z    |
+quality	Lint	2026-07-25T22:00:49.7567530Z help: Convert to `datetime.UTC` alias
+quality	Lint	2026-07-25T22:00:49.7567720Z 
+quality	Lint	2026-07-25T22:00:49.7567877Z UP012 [*] Unnecessary UTF-8 `encoding` argument to `encode`
+quality	Lint	2026-07-25T22:00:49.7568208Z   --> app/security.py:92:9
+quality	Lint	2026-07-25T22:00:49.7568426Z    |
+quality	Lint	2026-07-25T22:00:49.7568609Z 90 |     return hmac.new(
+quality	Lint	2026-07-25T22:00:49.7568859Z 91 |         settings.secret_key.encode("utf-8"),
+quality	Lint	2026-07-25T22:00:49.7569176Z 92 |         f"{namespace}:{value}".encode("utf-8"),
+quality	Lint	2026-07-25T22:00:49.7569478Z    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+quality	Lint	2026-07-25T22:00:49.7569751Z 93 |         hashlib.sha256,
+quality	Lint	2026-07-25T22:00:49.7569977Z 94 |     ).hexdigest()
+quality	Lint	2026-07-25T22:00:49.7570175Z    |
+quality	Lint	2026-07-25T22:00:49.7570380Z help: Remove unnecessary `encoding` argument
+quality	Lint	2026-07-25T22:00:49.7570582Z 
+quality	Lint	2026-07-25T22:00:49.7570677Z UP017 [*] Use `datetime.UTC` alias
+quality	Lint	2026-07-25T22:00:49.7570934Z    --> app/security.py:98:33
+quality	Lint	2026-07-25T22:00:49.7571337Z     |
+quality	Lint	2026-07-25T22:00:49.7571591Z  97 | def make_unlock_token(slug: str, minutes: int = 30) -> str:
+quality	Lint	2026-07-25T22:00:49.7572251Z  98 |     expires = int((datetime.now(timezone.utc) + timedelta(minutes=minutes)).timestamp())
+quality	Lint	2026-07-25T22:00:49.7572689Z     |                                 ^^^^^^^^^^^^
+quality	Lint	2026-07-25T22:00:49.7572968Z  99 |     value = f"{slug}:{expires}"
+quality	Lint	2026-07-25T22:00:49.7573255Z 100 |     signature = stable_hash(value, "unlock")
+quality	Lint	2026-07-25T22:00:49.7573527Z     |
+quality	Lint	2026-07-25T22:00:49.7573719Z help: Convert to `datetime.UTC` alias
+quality	Lint	2026-07-25T22:00:49.7573897Z 
+quality	Lint	2026-07-25T22:00:49.7573991Z UP017 [*] Use `datetime.UTC` alias
+quality	Lint	2026-07-25T22:00:49.7574618Z    --> app/security.py:111:70
+quality	Lint	2026-07-25T22:00:49.7574865Z     |
+quality	Lint	2026-07-25T22:00:49.7575140Z 109 |         token_slug, expires_raw, signature = decoded.rsplit(":", 2)
+quality	Lint	2026-07-25T22:00:49.7575536Z 110 |         value = f"{token_slug}:{expires_raw}"
+quality	Lint	2026-07-25T22:00:49.7575994Z 111 |         if token_slug != slug or int(expires_raw) < int(datetime.now(timezone.utc).timestamp()):
+quality	Lint	2026-07-25T22:00:49.7576485Z     |                                                                      ^^^^^^^^^^^^
+quality	Lint	2026-07-25T22:00:49.7576809Z 112 |             return False
+quality	Lint	2026-07-25T22:00:49.7577165Z 113 |         return hmac.compare_digest(signature, stable_hash(value, "unlock"))
+quality	Lint	2026-07-25T22:00:49.7577537Z     |
+quality	Lint	2026-07-25T22:00:49.7577731Z help: Convert to `datetime.UTC` alias
+quality	Lint	2026-07-25T22:00:49.7577916Z 
+quality	Lint	2026-07-25T22:00:49.7578036Z I001 [*] Import block is un-sorted or un-formatted
+quality	Lint	2026-07-25T22:00:49.7578330Z   --> app/seed.py:1:1
+quality	Lint	2026-07-25T22:00:49.7578543Z    |
+quality	Lint	2026-07-25T22:00:49.7578734Z  1 | / from __future__ import annotations
+quality	Lint	2026-07-25T22:00:49.7578987Z  2 | |
+quality	Lint	2026-07-25T22:00:49.7579175Z  3 | | from datetime import timedelta
+quality	Lint	2026-07-25T22:00:49.7579439Z  4 | | from random import Random
+quality	Lint	2026-07-25T22:00:49.7579669Z  5 | |
+quality	Lint	2026-07-25T22:00:49.7579858Z  6 | | from sqlalchemy import select
+quality	Lint	2026-07-25T22:00:49.7580125Z  7 | | from sqlalchemy.orm import Session
+quality	Lint	2026-07-25T22:00:49.7580381Z  8 | |
+quality	Lint	2026-07-25T22:00:49.7580572Z  9 | | from app.config import get_settings
+quality	Lint	2026-07-25T22:00:49.7581032Z 10 | | from app.models import Campaign, ClickEvent, Membership, ShortLink, User, Workspace, utcnow
+quality	Lint	2026-07-25T22:00:49.7581549Z 11 | | from app.security import hash_password, stable_hash
+quality	Lint	2026-07-25T22:00:49.7581882Z    | |___________________________________________________^
+quality	Lint	2026-07-25T22:00:49.7582152Z    |
+quality	Lint	2026-07-25T22:00:49.7582332Z help: Organize imports
+quality	Lint	2026-07-25T22:00:49.7582463Z 
+quality	Lint	2026-07-25T22:00:49.7582588Z F401 [*] `datetime.datetime` imported but unused
+quality	Lint	2026-07-25T22:00:49.7582902Z  --> app/services/analytics_service.py:4:22
+quality	Lint	2026-07-25T22:00:49.7583168Z   |
+quality	Lint	2026-07-25T22:00:49.7583380Z 3 | from collections import Counter, defaultdict
+quality	Lint	2026-07-25T22:00:49.7583689Z 4 | from datetime import datetime, timedelta
+quality	Lint	2026-07-25T22:00:49.7583968Z   |                      ^^^^^^^^
+quality	Lint	2026-07-25T22:00:49.7584462Z 5 | from typing import Any
+quality	Lint	2026-07-25T22:00:49.7584691Z   |
+quality	Lint	2026-07-25T22:00:49.7584913Z help: Remove unused import: `datetime.datetime`
+quality	Lint	2026-07-25T22:00:49.7585127Z 
+quality	Lint	2026-07-25T22:00:49.7585252Z F401 [*] `sqlalchemy.func` imported but unused
+quality	Lint	2026-07-25T22:00:49.7585566Z  --> app/services/analytics_service.py:7:24
+quality	Lint	2026-07-25T22:00:49.7585832Z   |
+quality	Lint	2026-07-25T22:00:49.7586011Z 5 | from typing import Any
+quality	Lint	2026-07-25T22:00:49.7586232Z 6 |
+quality	Lint	2026-07-25T22:00:49.7586430Z 7 | from sqlalchemy import func, select
+quality	Lint	2026-07-25T22:00:49.7586696Z   |                        ^^^^
+quality	Lint	2026-07-25T22:00:49.7586944Z 8 | from sqlalchemy.orm import Session
+quality	Lint	2026-07-25T22:00:49.7587194Z   |
+quality	Lint	2026-07-25T22:00:49.7587403Z help: Remove unused import: `sqlalchemy.func`
+quality	Lint	2026-07-25T22:00:49.7587611Z 
+quality	Lint	2026-07-25T22:00:49.7587735Z I001 [*] Import block is un-sorted or un-formatted
+quality	Lint	2026-07-25T22:00:49.7588047Z   --> app/services/auth_service.py:1:1
+quality	Lint	2026-07-25T22:00:49.7588304Z    |
+quality	Lint	2026-07-25T22:00:49.7588502Z  1 | / from __future__ import annotations
+quality	Lint	2026-07-25T22:00:49.7588755Z  2 | |
+quality	Lint	2026-07-25T22:00:49.7589078Z  3 | | import re
+quality	Lint	2026-07-25T22:00:49.7589311Z  4 | | from datetime import datetime, timezone
+quality	Lint	2026-07-25T22:00:49.7589690Z  5 | |
+quality	Lint	2026-07-25T22:00:49.7589902Z  6 | | from fastapi import HTTPException, status
+quality	Lint	2026-07-25T22:00:49.7590199Z  7 | | from sqlalchemy import select
+quality	Lint	2026-07-25T22:00:49.7590483Z  8 | | from sqlalchemy.exc import IntegrityError
+quality	Lint	2026-07-25T22:00:49.7590784Z  9 | | from sqlalchemy.orm import Session
+quality	Lint	2026-07-25T22:00:49.7591043Z 10 | |
+quality	Lint	2026-07-25T22:00:49.7591351Z 11 | | from app.models import Membership, RefreshSession, User, Workspace, utcnow
+quality	Lint	2026-07-25T22:00:49.7591819Z 12 | | from app.schemas import RegisterRequest, TokenResponse
+quality	Lint	2026-07-25T22:00:49.7592405Z 13 | | from app.security import create_access_token, create_refresh_token, decode_token, hash_password, verify_password
+quality	Lint	2026-07-25T22:00:49.7593076Z    | |________________________________________________________________________________________________________________^
+quality	Lint	2026-07-25T22:00:49.7593480Z    |
+quality	Lint	2026-07-25T22:00:49.7593669Z help: Organize imports
+quality	Lint	2026-07-25T22:00:49.7593805Z 
+quality	Lint	2026-07-25T22:00:49.7593926Z F401 [*] `datetime.datetime` imported but unused
+quality	Lint	2026-07-25T22:00:49.7594543Z  --> app/services/auth_service.py:4:22
+quality	Lint	2026-07-25T22:00:49.7594820Z   |
+quality	Lint	2026-07-25T22:00:49.7594994Z 3 | import re
+quality	Lint	2026-07-25T22:00:49.7595221Z 4 | from datetime import datetime, timezone
+quality	Lint	2026-07-25T22:00:49.7595495Z   |                      ^^^^^^^^
+quality	Lint	2026-07-25T22:00:49.7595720Z 5 |
+quality	Lint	2026-07-25T22:00:49.7595926Z 6 | from fastapi import HTTPException, status
+quality	Lint	2026-07-25T22:00:49.7596199Z   |
+quality	Lint	2026-07-25T22:00:49.7596380Z help: Remove unused import
+quality	Lint	2026-07-25T22:00:49.7596548Z 
+quality	Lint	2026-07-25T22:00:49.7596669Z F401 [*] `datetime.timezone` imported but unused
+quality	Lint	2026-07-25T22:00:49.7596978Z  --> app/services/auth_service.py:4:32
+quality	Lint	2026-07-25T22:00:49.7597229Z   |
+quality	Lint	2026-07-25T22:00:49.7597399Z 3 | import re
+quality	Lint	2026-07-25T22:00:49.7597609Z 4 | from datetime import datetime, timezone
+quality	Lint	2026-07-25T22:00:49.7597880Z   |                                ^^^^^^^^
+quality	Lint	2026-07-25T22:00:49.7598127Z 5 |
+quality	Lint	2026-07-25T22:00:49.7598330Z 6 | from fastapi import HTTPException, status
+quality	Lint	2026-07-25T22:00:49.7598608Z   |
+quality	Lint	2026-07-25T22:00:49.7598791Z help: Remove unused import
+quality	Lint	2026-07-25T22:00:49.7598942Z 
+quality	Lint	2026-07-25T22:00:49.7599036Z F401 [*] `asyncio` imported but unused
+quality	Lint	2026-07-25T22:00:49.7599308Z  --> app/services/click_service.py:3:8
+quality	Lint	2026-07-25T22:00:49.7599557Z   |
+quality	Lint	2026-07-25T22:00:49.7599746Z 1 | from __future__ import annotations
+quality	Lint	2026-07-25T22:00:49.7599992Z 2 |
+quality	Lint	2026-07-25T22:00:49.7600164Z 3 | import asyncio
+quality	Lint	2026-07-25T22:00:49.7600358Z   |        ^^^^^^^
+quality	Lint	2026-07-25T22:00:49.7600550Z 4 | import json
+quality	Lint	2026-07-25T22:00:49.7600761Z 5 | from datetime import datetime
+quality	Lint	2026-07-25T22:00:49.7600993Z   |
+quality	Lint	2026-07-25T22:00:49.7601189Z help: Remove unused import: `asyncio`
+quality	Lint	2026-07-25T22:00:49.7601369Z 
+quality	Lint	2026-07-25T22:00:49.7601482Z F401 [*] `datetime.datetime` imported but unused
+quality	Lint	2026-07-25T22:00:49.7601778Z  --> app/services/link_service.py:4:22
+quality	Lint	2026-07-25T22:00:49.7602022Z   |
+quality	Lint	2026-07-25T22:00:49.7602188Z 3 | import math
+quality	Lint	2026-07-25T22:00:49.7602399Z 4 | from datetime import datetime
+quality	Lint	2026-07-25T22:00:49.7602636Z   |                      ^^^^^^^^
+quality	Lint	2026-07-25T22:00:49.7602873Z 5 | from typing import Any
+quality	Lint	2026-07-25T22:00:49.7603087Z   |
+quality	Lint	2026-07-25T22:00:49.7603295Z help: Remove unused import: `datetime.datetime`
+quality	Lint	2026-07-25T22:00:49.7603506Z 
+quality	Lint	2026-07-25T22:00:49.7603623Z I001 [*] Import block is un-sorted or un-formatted
+quality	Lint	2026-07-25T22:00:49.7603920Z   --> app/worker.py:1:1
+quality	Lint	2026-07-25T22:00:49.7604377Z    |
+quality	Lint	2026-07-25T22:00:49.7604606Z  1 | / from __future__ import annotations
+quality	Lint	2026-07-25T22:00:49.7604865Z  2 | |
+quality	Lint	2026-07-25T22:00:49.7605043Z  3 | | import json
+quality	Lint	2026-07-25T22:00:49.7605241Z  4 | | import logging
+quality	Lint	2026-07-25T22:00:49.7605448Z  5 | | import signal
+quality	Lint	2026-07-25T22:00:49.7605651Z  6 | | import time
+quality	Lint	2026-07-25T22:00:49.7605859Z  7 | | from threading import Event
+quality	Lint	2026-07-25T22:00:49.7606097Z  8 | |
+quality	Lint	2026-07-25T22:00:49.7606297Z  9 | | from app.config import get_settings
+quality	Lint	2026-07-25T22:00:49.7606592Z 10 | | from app.database import SessionLocal
+quality	Lint	2026-07-25T22:00:49.7607221Z 11 | | from app.queueing import QUEUE_KEY, claim_database_job, complete_database_job, fail_database_job
+quality	Lint	2026-07-25T22:00:49.7607950Z 12 | | from app.services.click_service import process_click_payload, publish_realtime
+quality	Lint	2026-07-25T22:00:49.7608443Z    | |______________________________________________________________________________^
+quality	Lint	2026-07-25T22:00:49.7608773Z    |
+quality	Lint	2026-07-25T22:00:49.7608955Z help: Organize imports
+quality	Lint	2026-07-25T22:00:49.7609093Z 
+quality	Lint	2026-07-25T22:00:49.7609186Z F401 [*] `sys` imported but unused
+quality	Lint	2026-07-25T22:00:49.7609449Z  --> scripts/check_repository.py:6:8
+quality	Lint	2026-07-25T22:00:49.7609699Z   |
+quality	Lint	2026-07-25T22:00:49.7609871Z 4 | import json
+quality	Lint	2026-07-25T22:00:49.7610070Z 5 | import subprocess
+quality	Lint	2026-07-25T22:00:49.7610279Z 6 | import sys
+quality	Lint	2026-07-25T22:00:49.7610465Z   |        ^^^
+quality	Lint	2026-07-25T22:00:49.7610671Z 7 | from html.parser import HTMLParser
+quality	Lint	2026-07-25T22:00:49.7610948Z 8 | from pathlib import Path
+quality	Lint	2026-07-25T22:00:49.7611170Z   |
+quality	Lint	2026-07-25T22:00:49.7611367Z help: Remove unused import: `sys`
+quality	Lint	2026-07-25T22:00:49.7611539Z 
+quality	Lint	2026-07-25T22:00:49.7611658Z I001 [*] Import block is un-sorted or un-formatted
+quality	Lint	2026-07-25T22:00:49.7611975Z  --> scripts/generate_secrets.py:1:1
+quality	Lint	2026-07-25T22:00:49.7612225Z   |
+quality	Lint	2026-07-25T22:00:49.7612418Z 1 | / from __future__ import annotations
+quality	Lint	2026-07-25T22:00:49.7612671Z 2 | |
+quality	Lint	2026-07-25T22:00:49.7612848Z 3 | | import secrets
+quality	Lint	2026-07-25T22:00:49.7613050Z   | |______________^
+quality	Lint	2026-07-25T22:00:49.7613238Z   |
+quality	Lint	2026-07-25T22:00:49.7613416Z help: Organize imports
+quality	Lint	2026-07-25T22:00:49.7613552Z 
+quality	Lint	2026-07-25T22:00:49.7613670Z I001 [*] Import block is un-sorted or un-formatted
+quality	Lint	2026-07-25T22:00:49.7613973Z   --> scripts/migrate.py:15:9
+quality	Lint	2026-07-25T22:00:49.7614441Z    |
+quality	Lint	2026-07-25T22:00:49.7614658Z 13 |           from alembic.config import Config
+quality	Lint	2026-07-25T22:00:49.7614955Z 14 |       except ImportError:
+quality	Lint	2026-07-25T22:00:49.7615219Z 15 | /         from app.database import Base, engine
+quality	Lint	2026-07-25T22:00:49.7615530Z 16 | |         import app.models  # noqa: F401
+quality	Lint	2026-07-25T22:00:49.7615808Z    | |_________________________^
+quality	Lint	2026-07-25T22:00:49.7616035Z 17 |
+quality	Lint	2026-07-25T22:00:49.7616240Z 18 |           Base.metadata.create_all(bind=engine)
+quality	Lint	2026-07-25T22:00:49.7616514Z    |
+quality	Lint	2026-07-25T22:00:49.7616693Z help: Organize imports
+quality	Lint	2026-07-25T22:00:49.7616830Z 
+quality	Lint	2026-07-25T22:00:49.7616948Z I001 [*] Import block is un-sorted or un-formatted
+quality	Lint	2026-07-25T22:00:49.7617246Z   --> scripts/smoke.py:17:1
+quality	Lint	2026-07-25T22:00:49.7617467Z    |
+quality	Lint	2026-07-25T22:00:49.7617701Z 15 |   os.environ.setdefault("DEMO_SEED_ENABLED", "false")
+quality	Lint	2026-07-25T22:00:49.7618003Z 16 |
+quality	Lint	2026-07-25T22:00:49.7618246Z 17 | / from fastapi.testclient import TestClient  # noqa: E402
+quality	Lint	2026-07-25T22:00:49.7618605Z 18 | | from app.main import app  # noqa: E402
+quality	Lint	2026-07-25T22:00:49.7618889Z    | |________________________^
+quality	Lint	2026-07-25T22:00:49.7619109Z    |
+quality	Lint	2026-07-25T22:00:49.7619285Z help: Organize imports
+quality	Lint	2026-07-25T22:00:49.7619420Z 
+quality	Lint	2026-07-25T22:00:49.7619528Z E402 Module level import not at top of file
+quality	Lint	2026-07-25T22:00:49.7619818Z   --> tests/conftest.py:19:1
+quality	Lint	2026-07-25T22:00:49.7620040Z    |
+quality	Lint	2026-07-25T22:00:49.7620243Z 17 | os.environ.pop('REDIS_URL', None)
+quality	Lint	2026-07-25T22:00:49.7620496Z 18 |
+quality	Lint	2026-07-25T22:00:49.7620669Z 19 | import pytest
+quality	Lint	2026-07-25T22:00:49.7620871Z    | ^^^^^^^^^^^^^
+quality	Lint	2026-07-25T22:00:49.7621103Z 20 | from fastapi.testclient import TestClient
+quality	Lint	2026-07-25T22:00:49.7621384Z    |
+quality	Lint	2026-07-25T22:00:49.7621485Z 
+quality	Lint	2026-07-25T22:00:49.7621588Z E402 Module level import not at top of file
+quality	Lint	2026-07-25T22:00:49.7621871Z   --> tests/conftest.py:20:1
+quality	Lint	2026-07-25T22:00:49.7622098Z    |
+quality	Lint	2026-07-25T22:00:49.7622276Z 19 | import pytest
+quality	Lint	2026-07-25T22:00:49.7622506Z 20 | from fastapi.testclient import TestClient
+quality	Lint	2026-07-25T22:00:49.7622794Z    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+quality	Lint	2026-07-25T22:00:49.7623044Z 21 |
+quality	Lint	2026-07-25T22:00:49.7623253Z 22 | from app.cache import reset_cache_for_tests
+quality	Lint	2026-07-25T22:00:49.7623527Z    |
+quality	Lint	2026-07-25T22:00:49.7623627Z 
+quality	Lint	2026-07-25T22:00:49.7623731Z E402 Module level import not at top of file
+quality	Lint	2026-07-25T22:00:49.7624401Z   --> tests/conftest.py:22:1
+quality	Lint	2026-07-25T22:00:49.7624639Z    |
+quality	Lint	2026-07-25T22:00:49.7624979Z 20 | from fastapi.testclient import TestClient
+quality	Lint	2026-07-25T22:00:49.7625258Z 21 |
+quality	Lint	2026-07-25T22:00:49.7625463Z 22 | from app.cache import reset_cache_for_tests
+quality	Lint	2026-07-25T22:00:49.7625755Z    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+quality	Lint	2026-07-25T22:00:49.7626112Z 23 | from app.database import Base, SessionLocal, engine
+quality	Lint	2026-07-25T22:00:49.7626435Z 24 | from app.main import app
+quality	Lint	2026-07-25T22:00:49.7626662Z    |
+quality	Lint	2026-07-25T22:00:49.7626762Z 
+quality	Lint	2026-07-25T22:00:49.7626867Z E402 Module level import not at top of file
+quality	Lint	2026-07-25T22:00:49.7627153Z   --> tests/conftest.py:23:1
+quality	Lint	2026-07-25T22:00:49.7627374Z    |
+quality	Lint	2026-07-25T22:00:49.7627580Z 22 | from app.cache import reset_cache_for_tests
+quality	Lint	2026-07-25T22:00:49.7627915Z 23 | from app.database import Base, SessionLocal, engine
+quality	Lint	2026-07-25T22:00:49.7628237Z    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+quality	Lint	2026-07-25T22:00:49.7628530Z 24 | from app.main import app
+quality	Lint	2026-07-25T22:00:49.7628808Z 25 | from app.queueing import reset_queue_for_tests
+quality	Lint	2026-07-25T22:00:49.7629107Z    |
+quality	Lint	2026-07-25T22:00:49.7629201Z 
+quality	Lint	2026-07-25T22:00:49.7629310Z E402 Module level import not at top of file
+quality	Lint	2026-07-25T22:00:49.7629590Z   --> tests/conftest.py:24:1
+quality	Lint	2026-07-25T22:00:49.7629811Z    |
+quality	Lint	2026-07-25T22:00:49.7630015Z 22 | from app.cache import reset_cache_for_tests
+quality	Lint	2026-07-25T22:00:49.7630347Z 23 | from app.database import Base, SessionLocal, engine
+quality	Lint	2026-07-25T22:00:49.7630659Z 24 | from app.main import app
+quality	Lint	2026-07-25T22:00:49.7630889Z    | ^^^^^^^^^^^^^^^^^^^^^^^^
+quality	Lint	2026-07-25T22:00:49.7631149Z 25 | from app.queueing import reset_queue_for_tests
+quality	Lint	2026-07-25T22:00:49.7631433Z    |
+quality	Lint	2026-07-25T22:00:49.7631527Z 
+quality	Lint	2026-07-25T22:00:49.7631637Z E402 Module level import not at top of file
+quality	Lint	2026-07-25T22:00:49.7631922Z   --> tests/conftest.py:25:1
+quality	Lint	2026-07-25T22:00:49.7632141Z    |
+quality	Lint	2026-07-25T22:00:49.7632361Z 23 | from app.database import Base, SessionLocal, engine
+quality	Lint	2026-07-25T22:00:49.7632674Z 24 | from app.main import app
+quality	Lint	2026-07-25T22:00:49.7632946Z 25 | from app.queueing import reset_queue_for_tests
+quality	Lint	2026-07-25T22:00:49.7633251Z    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+quality	Lint	2026-07-25T22:00:49.7633506Z    |
+quality	Lint	2026-07-25T22:00:49.7633600Z 
+quality	Lint	2026-07-25T22:00:49.7633685Z Found 44 errors.
+quality	Lint	2026-07-25T22:00:49.7634278Z [*] 36 fixable with the `--fix` option (2 hidden fixes can be enabled with the `--unsafe-fixes` option).
+quality	Lint	2026-07-25T22:00:49.7643905Z ##[error]Process completed with exit code 1.

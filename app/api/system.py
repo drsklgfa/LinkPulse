@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from fastapi import APIRouter, Depends
 from sqlalchemy import func, select, text
@@ -35,7 +35,7 @@ def health(db: Session = Depends(get_db)) -> SystemStatus:
         database=database_status,
         cache=f"{cache.name}:{'up' if cache.ping() else 'down'}",
         queue=f"{queue.name}:{'up' if queue.ping() else 'down'}",
-        timestamp=datetime.now(timezone.utc),
+        timestamp=datetime.now(UTC),
     )
 
 

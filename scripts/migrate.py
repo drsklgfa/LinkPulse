@@ -12,8 +12,8 @@ def main() -> None:
         from alembic import command
         from alembic.config import Config
     except ImportError:
-        from app.database import Base, engine
         import app.models  # noqa: F401
+        from app.database import Base, engine
 
         Base.metadata.create_all(bind=engine)
         return

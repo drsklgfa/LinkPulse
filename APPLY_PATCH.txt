@@ -1,0 +1,5 @@
+Copy all files from this folder into the root of the LinkPulse repository, preserving folders and replacing existing files. Then run:
+
+git add .
+git commit -m "fix: resolve CI quality checks"
+git push origin main

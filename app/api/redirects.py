@@ -1,7 +1,8 @@
 from __future__ import annotations
 
 import time
-from datetime import datetime, timezone
+from contextlib import suppress
+from datetime import UTC, datetime
 from urllib.parse import parse_qs
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, WebSocket, WebSocketDisconnect, status
@@ -11,7 +12,7 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.database import SessionLocal, get_db
-from app.domain import link_state, parse_user_agent, safe_referrer
+from app.domain import parse_user_agent, safe_referrer
 from app.models import Membership, ShortLink, User, utcnow
 from app.realtime import manager
 from app.security import decode_token, make_unlock_token, stable_hash, verify_password, verify_unlock_token
@@ -71,7 +72,7 @@ async def redirect(slug: str, request: Request, db: Session = Depends(get_db)) -
     device, browser, os_name = parse_user_agent(user_agent)
     ip = _client_ip(request)
     country, region, city = _geo(request)
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    today = datetime.now(UTC).strftime("%Y-%m-%d")
     payload = {
         "link_id": resolved["id"],
         "visitor_hash": stable_hash(f"{ip}|{user_agent}|{today}", "visitor"),
@@ -135,7 +136,5 @@ async def analytics_socket(websocket: WebSocket, token: str) -> None:
         if 'workspace_id' in locals():
             await manager.disconnect(workspace_id, websocket)
     except Exception:
-        try:
+        with suppress(Exception):
             await websocket.close(code=4401)
-        except Exception:
-            pass

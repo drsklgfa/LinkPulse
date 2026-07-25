@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import re
-from datetime import datetime, timezone
 
 from fastapi import HTTPException, status
 from sqlalchemy import select

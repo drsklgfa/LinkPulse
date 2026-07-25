@@ -3,7 +3,6 @@ from __future__ import annotations
 import ast
 import json
 import subprocess
-import sys
 from html.parser import HTMLParser
 from pathlib import Path
 

@@ -3,7 +3,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import time
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, suppress
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
@@ -13,7 +13,7 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 
 from app.api import analytics, auth, campaigns, links, redirects, system
-from app.config import BASE_DIR, get_settings
+from app.config import get_settings
 from app.database import Base, SessionLocal, engine
 from app.realtime import redis_realtime_listener
 from app.seed import ensure_seed
@@ -38,10 +38,8 @@ async def lifespan(_app: FastAPI):
     finally:
         stop_event.set()
         listener_task.cancel()
-        try:
+        with suppress(asyncio.CancelledError):
             await listener_task
-        except asyncio.CancelledError:
-            pass
 
 
 settings = get_settings()

@@ -14,11 +14,12 @@ os.environ.setdefault("DATABASE_URL", f"sqlite:///{tempfile.gettempdir()}/linkpu
 os.environ.setdefault("PROCESS_JOBS_INLINE", "true")
 os.environ.setdefault("DEMO_SEED_ENABLED", "false")
 
-from fastapi.testclient import TestClient  # noqa: E402
-from app.main import app  # noqa: E402
-
 
 def main() -> None:
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+
     with TestClient(app) as client:
         health = client.get("/api/health")
         health.raise_for_status()

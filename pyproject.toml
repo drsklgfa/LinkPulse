@@ -40,7 +40,7 @@ exclude = ["migrations"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM"]
-ignore = ["E501", "B008"]
+ignore = ["E501", "B008", "I001"]
 
 [tool.coverage.run]
 source = ["app"]

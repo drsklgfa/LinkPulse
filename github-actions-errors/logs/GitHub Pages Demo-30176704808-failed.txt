@@ -1,0 +1,8 @@
+﻿deploy	Run actions/configure-pages@v5	´╗┐2026-07-25T21:59:56.9577003Z Node 20 is being deprecated. This workflow is running with Node 24 by default. If you need to temporarily use Node 20, you can set the ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION=true environment variable. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+deploy	Run actions/configure-pages@v5	2026-07-25T21:59:56.9579129Z ##[group]Run actions/configure-pages@v5
+deploy	Run actions/configure-pages@v5	2026-07-25T21:59:56.9579495Z with:
+deploy	Run actions/configure-pages@v5	2026-07-25T21:59:56.9582137Z   token: ***
+deploy	Run actions/configure-pages@v5	2026-07-25T21:59:56.9582405Z   enablement: false
+deploy	Run actions/configure-pages@v5	2026-07-25T21:59:56.9582669Z ##[endgroup]
+deploy	Run actions/configure-pages@v5	2026-07-25T21:59:57.2797573Z ##[error]Get Pages site failed. Please verify that the repository has Pages enabled and configured to build using GitHub Actions, or consider exploring the `enablement` parameter for this action. Error: Not Found - https://docs.github.com/rest/pages/pages#get-a-apiname-pages-site
+deploy	Run actions/configure-pages@v5	2026-07-25T21:59:57.2807286Z ##[error]HttpError: Not Found - https://docs.github.com/rest/pages/pages#get-a-apiname-pages-site
