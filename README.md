@@ -6,14 +6,14 @@
 
 A polished URL shortener with live analytics, Redis caching, background processing, WebSockets, campaigns, QR codes, privacy-aware event tracking, Docker and GitHub Pages demo mode.
 
-[![CI](https://github.com/drsklgfa/linkpulse-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/drsklgfa/linkpulse-studio/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/drsklgfa/linkpulse-studio/actions/workflows/codeql.yml/badge.svg)](https://github.com/drsklgfa/linkpulse-studio/actions/workflows/codeql.yml)
-[![Pages](https://github.com/drsklgfa/linkpulse-studio/actions/workflows/pages.yml/badge.svg)](https://github.com/drsklgfa/linkpulse-studio/actions/workflows/pages.yml)
+[![CI](https://github.com/drsklgfa/LinkPulse/actions/workflows/ci.yml/badge.svg)](https://github.com/drsklgfa/LinkPulse/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/drsklgfa/LinkPulse/actions/workflows/codeql.yml/badge.svg)](https://github.com/drsklgfa/LinkPulse/actions/workflows/codeql.yml)
+[![Pages](https://github.com/drsklgfa/LinkPulse/actions/workflows/pages.yml/badge.svg)](https://github.com/drsklgfa/LinkPulse/actions/workflows/pages.yml)
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.128-009688)
 ![License](https://img.shields.io/badge/license-MIT-22c55e)
 
-**[Live GitHub Pages demo](https://drsklgfa.github.io/linkpulse-studio/)** · **[API documentation](http://localhost:8000/docs)** · **[Architecture](docs/architecture.md)** · **[Deployment](docs/deployment.md)**
+**[Live GitHub Pages demo](https://drsklgfa.github.io/LinkPulse/)** · **[API documentation](http://localhost:8000/docs)** · **[Architecture](docs/architecture.md)** · **[Deployment](docs/deployment.md)**
 
 </div>
 

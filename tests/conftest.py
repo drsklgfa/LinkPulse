@@ -61,7 +61,7 @@ def auth_headers(client: TestClient) -> dict[str, str]:
 
 
 @pytest.fixture
-def db_session() -> "Session":
+def db_session() -> Session:
     from app.database import SessionLocal
 
     with SessionLocal() as db:

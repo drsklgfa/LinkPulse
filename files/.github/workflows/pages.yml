@@ -1,0 +1,59 @@
+name: GitHub Pages Demo
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/static/**"
+      - ".github/workflows/pages.yml"
+      - "README.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Publish interactive portfolio demo
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Prepare static demo
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf dist
+          mkdir -p dist/assets
+          cp -R app/static/. dist/
+          cat > dist/assets/config.js <<'EOF'
+          window.LINKPULSE_CONFIG = { demoMode: true, apiBase: '', websocketBase: '' };
+          EOF
+          cp dist/index.html dist/404.html
+          touch dist/.nojekyll
+          test -f dist/index.html
+          test -f dist/assets/app.js
+          test -f dist/assets/styles.css
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

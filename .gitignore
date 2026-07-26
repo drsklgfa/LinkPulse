@@ -18,3 +18,11 @@ data/*.db-*
 dist/
 artifacts/
 *.log
+
+# Local GitHub Actions diagnostics
+github-actions-errors/
+github-actions-logs-latest/
+linkpulse-actions-errors*.zip
+linkpulse-erros-*.txt
+ultimo-erro.txt
+APPLY_PATCH.txt
